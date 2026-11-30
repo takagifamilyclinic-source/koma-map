@@ -100,11 +100,11 @@
       <button id="bReset">さいしょから</button>
     </div>
     <div class="hud" id="hint"></div>
-    <div class="hud" id="ver">v6</div>
+    <div class="hud" id="ver">v7</div>
     <script>
       (function () {
         "use strict";
-        var V = "6";
+        var V = "7";
         if (location.protocol.indexOf("http") === 0)
           fetch("version.txt?" + Date.now(), { cache: "no-store" })
             .then(function (r) {
@@ -393,9 +393,9 @@
         /* ---------- 進行 ---------- */
         /* 3つの階。上へ行くほど おばけが多く速い */
         var FL = [
-            { keys: 3, cap: 4, sp: 85, max: 140 },
-            { keys: 4, cap: 7, sp: 110, max: 185 },
-            { keys: 5, cap: 10, sp: 135, max: 225 },
+            { keys: 3, cap: 3, sp: 75, max: 120 },
+            { keys: 4, cap: 5, sp: 90, max: 150 },
+            { keys: 5, cap: 7, sp: 110, max: 180 },
           ],
           fl = 0,
           fT = 0;
@@ -411,7 +411,7 @@
           nums = [];
           banner = null;
           T = 0;
-          hearts = 3;
+          hearts = 5;
           got = 0;
           kills = 0;
           power = 0;
@@ -434,7 +434,7 @@
         function begin() {
           mode = "play";
           placeKeys();
-          say("1かい", "かぎの うえで 2びょう まて。3こで でぐちへ", 2000);
+          say("1かい", "かぎの うえで すこし まて。3こで でぐちへ", 2000);
           hint("てを はなすな！ おばけに つかまる");
         }
         function nextFloor() {
@@ -450,7 +450,7 @@
           exitOpen = false;
           power = 0;
           inv = 1.5;
-          hearts = Math.min(3, hearts + 1);
+          hearts = Math.min(5, hearts + 1);
           flashW = 0.7;
           S.door();
           placeKeys();
@@ -660,9 +660,9 @@
           /* かぎ */
           for (i = keys.length - 1; i >= 0; i--) {
             var k = keys[i];
-            /* かぎは 上で 2びょう まつと ひろえる */
+            /* かぎは 上で 1.5びょう まつと ひろえる */
             k.prog = k.prog || 0;
-            if (nearestPiece(k.x, k.y).d < 72) k.prog += dt / 2.0;
+            if (nearestPiece(k.x, k.y).d < 72) k.prog += dt / 1.5;
             else k.prog = Math.max(0, k.prog - dt * 0.12);
             if (k.prog >= 1) {
               keys.splice(i, 1);
@@ -1096,20 +1096,20 @@
           var i;
           ctx.textBaseline = "middle";
           ctx.textAlign = "left";
-          for (i = 0; i < 3; i++) heart(40 + i * 44, 30, 16, i < hearts);
+          for (i = 0; i < 5; i++) heart(36 + i * 40, 30, 15, i < hearts);
           for (i = 0; i < NKEYS; i++)
             keyShape(
-              210 + i * 52,
+              262 + i * 50,
               30,
               0.72,
               i < got ? "#ffd23f" : "rgba(255,255,255,.22)",
             );
           ctx.fillStyle = "#fff";
           ctx.font = "bold 26px " + FONT;
-          ctx.fillText(fl + 1 + "かい/3　" + Math.floor(T) + "びょう", 490, 31);
+          if (mode !== "wait") ctx.fillText(fl + 1 + "かい/3　" + Math.floor(T) + "びょう", 530, 31);
           if (mode === "wait") {
             ctx.fillStyle = "#ffd23f";
-            ctx.fillText("おばけから にげろ！", 640, 31);
+            ctx.fillText("おばけから にげろ！", 530, 31);
           }
         }
         function drawFx(now, dt) {
