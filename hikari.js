@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var R = window.Hikari,
-    K = window.Kit.init("9", "#070b1c"),
+    K = window.Kit.init("10", "#070b1c"),
     ctx = K.ctx,
     W = K.W,
     H = K.H,
