@@ -35,7 +35,7 @@
   var ENEMIES = {
     ghost: { name: "おばけ", hp: 2, move: 1, dmg: 1 },
     bat: { name: "こうもり", hp: 1, move: 2, dmg: 1 },
-    boss: { name: "大おばけ", hp: 8, move: 1, dmg: 2 },
+    boss: { name: "大おばけ", hp: 8, move: 1, dmg: 1 },
   };
   var PILLARS = [
     [3, 2],
@@ -43,8 +43,8 @@
   ];
   var WAVES = [
     ["ghost", "ghost", "ghost"],
-    ["ghost", "ghost", "bat", "bat"],
-    ["boss", "bat"],
+    ["ghost", "ghost", "bat"],
+    ["boss"],
   ];
   var DIRS = [
     [1, 0],

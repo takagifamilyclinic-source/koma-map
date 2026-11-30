@@ -165,7 +165,7 @@ t("群れを倒すと回復して次へ、最後は勝ち", function () {
   );
   assert.strictEqual(R.getHero(s, "knight").hp, 2);
   assert.strictEqual(s.wave, 1);
-  assert.strictEqual(s.enemies.length, 4);
+  assert.strictEqual(s.enemies.length, 3);
   assert.strictEqual(R.getHero(s, "knight").acted, false);
   s.wave = 2;
   s.enemies = [];

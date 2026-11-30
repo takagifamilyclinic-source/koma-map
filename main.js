@@ -1490,6 +1490,7 @@
   resetAll();
   if (BOT) setInterval(botTick, 250);
   requestAnimationFrame(frame);
+  window.__cut = function (id) { cut = { hero: id, t0: performance.now(), dur: 900 }; };
   window.__state = function () {
     return { mode: mode, phase: G && G.phase, wave: G && G.wave, busy: busy };
   };
