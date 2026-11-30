@@ -104,13 +104,13 @@
       <button id="bReset">さいしょから</button>
     </div>
     <div class="hud" id="hint"></div>
-    <div class="hud" id="ver">v5</div>
-    <script src="rules.js?v=5"></script>
-    <script src="main.js?v=5"></script>
+    <div class="hud" id="ver">v6</div>
+    <script src="rules.js?v=6"></script>
+    <script src="main.js?v=6"></script>
     <script>
       /* 古い版が残っていたら読み直す */
       (function () {
-        var V = "5";
+        var V = "6";
         if (location.protocol.indexOf("http") !== 0) return;
         fetch("version.txt?" + Date.now(), { cache: "no-store" })
           .then(function (r) {

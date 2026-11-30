@@ -100,11 +100,11 @@
       <button id="bReset">さいしょから</button>
     </div>
     <div class="hud" id="hint"></div>
-    <div class="hud" id="ver">v5</div>
+    <div class="hud" id="ver">v6</div>
     <script>
       (function () {
         "use strict";
-        var V = "5";
+        var V = "6";
         if (location.protocol.indexOf("http") === 0)
           fetch("version.txt?" + Date.now(), { cache: "no-store" })
             .then(function (r) {
@@ -391,6 +391,14 @@
         }
 
         /* ---------- 進行 ---------- */
+        /* 3つの階。上へ行くほど おばけが多く速い */
+        var FL = [
+            { keys: 3, cap: 4, sp: 85, max: 140 },
+            { keys: 4, cap: 7, sp: 110, max: 185 },
+            { keys: 5, cap: 10, sp: 135, max: 225 },
+          ],
+          fl = 0,
+          fT = 0;
         function reset() {
           mode = "wait";
           pieces = [];
@@ -418,10 +426,44 @@
           combo = 0;
           comboT = 0;
           won = false;
+          fl = 0;
+          fT = 0;
+          NKEYS = FL[0].keys;
           hint("コマを おけ。 おいたら はじまる");
         }
         function begin() {
           mode = "play";
+          placeKeys();
+          say("1かい", "かぎの うえで 2びょう まて。3こで でぐちへ", 2000);
+          hint("てを はなすな！ おばけに つかまる");
+        }
+        function nextFloor() {
+          fl++;
+          fT = 0;
+          NKEYS = FL[fl].keys;
+          got = 0;
+          ghosts = [];
+          keys = [];
+          orb = null;
+          orbT = 6;
+          spawnT = 1.6;
+          exitOpen = false;
+          power = 0;
+          inv = 1.5;
+          hearts = Math.min(3, hearts + 1);
+          flashW = 0.7;
+          S.door();
+          placeKeys();
+          say(
+            fl + 1 + "かいへ！",
+            fl === 2
+              ? "さいごの かい。かぎは 5こ。ハートが 1つ もどった"
+              : "かぎは " + NKEYS + "こ。ハートが 1つ もどった",
+            1900,
+          );
+          hint("てを はなすな！ おばけが ふえるぞ");
+        }
+        function placeKeys() {
           var tries = 0;
           while (keys.length < NKEYS && tries++ < 2000) {
             var k = {
@@ -438,8 +480,6 @@
             });
             if (ok) keys.push(k);
           }
-          say("にげろ！", "かぎの うえで 2びょう まて。5こで でぐちへ", 1800);
-          hint("てを はなすな！ おばけに つかまる");
         }
         function spawnGhost() {
           var side = Math.floor(Math.random() * 4),
@@ -488,7 +528,7 @@
             S.lose();
             say(
               "つかまった…",
-              "かぎ " + got + "/" + NKEYS + "　" + sec + "びょう にげた",
+              fl + 1 + "かいで つかまった。" + sec + "びょう にげた",
               0,
             );
           }
@@ -533,12 +573,14 @@
           if (comboT <= 0) combo = 0;
           /* おばけが わく */
           spawnT -= dt;
-          var cap = Math.min(14, 3 + Math.floor(T / 6));
+          fT += dt;
+          var F = FL[fl],
+            cap = F.cap + (exitOpen ? 2 : 0);
           if (spawnT <= 0) {
             if (ghosts.length < cap) spawnGhost();
-            spawnT = Math.max(0.7, 2.2 - T * 0.025);
+            spawnT = Math.max(0.8, 2.0 - fT * 0.03);
           }
-          var sp = Math.min(240, 90 + T * 2.0);
+          var sp = Math.min(F.max, F.sp + fT * 1.5);
           for (i = ghosts.length - 1; i >= 0; i--) {
             g = ghosts[i];
             g.a = Math.min(1, g.a + dt * 1.6);
@@ -641,7 +683,8 @@
             }
           }
           if (exitOpen && nearestPiece(EXIT.x, EXIT.y).d < 80) {
-            finish(true);
+            if (fl < FL.length - 1) nextFloor();
+            else finish(true);
             return;
           }
           /* ひかりの玉 */
@@ -1063,7 +1106,7 @@
             );
           ctx.fillStyle = "#fff";
           ctx.font = "bold 26px " + FONT;
-          ctx.fillText(Math.floor(T) + "びょう", 490, 31);
+          ctx.fillText(fl + 1 + "かい/3　" + Math.floor(T) + "びょう", 490, 31);
           if (mode === "wait") {
             ctx.fillStyle = "#ffd23f";
             ctx.fillText("おばけから にげろ！", 640, 31);
@@ -1320,7 +1363,7 @@
               (mode !== "over" ? "未了" : won ? "勝" : "負") +
                 " " +
                 Math.round(T) +
-                "秒 鍵" +
+                "秒 階" + (fl + 1) + " 鍵" +
                 got +
                 " 撃破" +
                 kills +
