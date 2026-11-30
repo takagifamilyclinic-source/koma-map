@@ -1301,6 +1301,36 @@
           hint("エラー: " + e.message);
           document.title = "ERR " + e.message;
         });
+        /* 確認用：画面を描かずに自動プレイを早回しする */
+        window.__sim = function (games) {
+          var out = [];
+          for (var g = 0; g < games; g++) {
+            reset();
+            var now = 0;
+            onDown("b", { x: 200, y: 420 });
+            startAt = -1e9;
+            for (var st = 0; st < 30 * 300 && mode !== "over"; st++) {
+              now += 33.3;
+              bot(1 / 30);
+              update(1 / 30, now);
+              parts.length = 0;
+              nums.length = 0;
+            }
+            out.push(
+              (mode !== "over" ? "未了" : won ? "勝" : "負") +
+                " " +
+                Math.round(T) +
+                "秒 鍵" +
+                got +
+                " 撃破" +
+                kills +
+                " ♥" +
+                hearts,
+            );
+          }
+          reset();
+          return out;
+        };
         window.__state = function () {
           return {
             mode: mode,
