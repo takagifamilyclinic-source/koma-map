@@ -538,7 +538,7 @@
       e = 1 - Math.pow(1 - f, 3),
       bx = 150,
       bw = 900,
-      by = 590,
+      by = 625,
       bh = 70,
       a = result[0] * e,
       b = result[1] * e;
@@ -557,9 +557,9 @@
     ctx.stroke();
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
-    K.text("あか " + Math.round(a) + "%", bx, by - 50, 54, DEF[0].col, 12);
+    K.text("あか " + Math.round(a) + "%", bx, by - 48, 46, DEF[0].col, 12);
     ctx.textAlign = "right";
-    K.text("あお " + Math.round(b) + "%", bx + bw, by - 50, 54, DEF[1].col, 12);
+    K.text("あお " + Math.round(b) + "%", bx + bw, by - 48, 46, DEF[1].col, 12);
   }
   function drawTop() {
     ctx.fillStyle = "#1b1230";
