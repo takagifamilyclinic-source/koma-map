@@ -99,17 +99,18 @@
   <body>
     <canvas id="cv"></canvas>
     <div class="hud" id="btns">
+      <button id="bOther" style="background:#5b3b8f;border-color:#cbb7ff;box-shadow:0 4px 0 #2a1850" onclick="location.href='nigero.html'">にげろ</button>
       <button id="bEnd" disabled>はじめる</button>
       <button id="bReset">さいしょから</button>
     </div>
     <div class="hud" id="hint"></div>
-    <div class="hud" id="ver">v3</div>
-    <script src="rules.js?v=3"></script>
-    <script src="main.js?v=3"></script>
+    <div class="hud" id="ver">v4</div>
+    <script src="rules.js?v=4"></script>
+    <script src="main.js?v=4"></script>
     <script>
       /* 古い版が残っていたら読み直す */
       (function () {
-        var V = "3";
+        var V = "4";
         if (location.protocol.indexOf("http") !== 0) return;
         fetch("version.txt?" + Date.now(), { cache: "no-store" })
           .then(function (r) {
