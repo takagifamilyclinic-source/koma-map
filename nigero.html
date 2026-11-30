@@ -100,11 +100,11 @@
       <button id="bReset">さいしょから</button>
     </div>
     <div class="hud" id="hint"></div>
-    <div class="hud" id="ver">v4</div>
+    <div class="hud" id="ver">v5</div>
     <script>
       (function () {
         "use strict";
-        var V = "4";
+        var V = "5";
         if (location.protocol.indexOf("http") === 0)
           fetch("version.txt?" + Date.now(), { cache: "no-store" })
             .then(function (r) {
@@ -438,7 +438,7 @@
             });
             if (ok) keys.push(k);
           }
-          say("にげろ！", "かぎを 5こ あつめて でぐちへ", 1500);
+          say("にげろ！", "かぎの うえで 2びょう まて。5こで でぐちへ", 1800);
           hint("てを はなすな！ おばけに つかまる");
         }
         function spawnGhost() {
@@ -538,7 +538,7 @@
             if (ghosts.length < cap) spawnGhost();
             spawnT = Math.max(0.7, 2.2 - T * 0.025);
           }
-          var sp = Math.min(190, 75 + T * 1.6);
+          var sp = Math.min(240, 90 + T * 2.0);
           for (i = ghosts.length - 1; i >= 0; i--) {
             g = ghosts[i];
             g.a = Math.min(1, g.a + dt * 1.6);
@@ -618,7 +618,11 @@
           /* かぎ */
           for (i = keys.length - 1; i >= 0; i--) {
             var k = keys[i];
-            if (nearestPiece(k.x, k.y).d < 62) {
+            /* かぎは 上で 2びょう まつと ひろえる */
+            k.prog = k.prog || 0;
+            if (nearestPiece(k.x, k.y).d < 72) k.prog += dt / 2.0;
+            else k.prog = Math.max(0, k.prog - dt * 0.12);
+            if (k.prog >= 1) {
               keys.splice(i, 1);
               got++;
               S.key();
@@ -1175,17 +1179,20 @@
             vx = (tx - q.x) / d;
             vy = (ty - q.y) / d;
           }
+          var danger = false;
           if (power <= 0.6)
             ghosts.forEach(function (g) {
               var ex = q.x - g.x,
                 ey = q.y - g.y,
                 ed = Math.hypot(ex, ey) || 1;
-              if (ed < 230) {
-                var w = ((230 - ed) / 230) * 3.2;
+              if (ed < 170) {
+                var w = ((170 - ed) / 170) * 3.2;
                 vx += (ex / ed) * w;
                 vy += (ey / ed) * w;
+                danger = true;
               }
             });
+          if (!danger && bd < 30) return;
           var m = Math.hypot(vx, vy) || 1;
           onMove("b", {
             x: q.x + (vx / m) * 430 * dt,
@@ -1224,6 +1231,25 @@
             ctx.arc(k.x, k.y + b, 46, 0, TAU);
             ctx.fill();
             keyShape(k.x, k.y + b, 1.25, "#ffd23f");
+            ctx.strokeStyle = "rgba(255,255,255,.35)";
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.arc(k.x, k.y, 96, 0, TAU);
+            ctx.stroke();
+            if (k.prog > 0) {
+              ctx.strokeStyle = "#ffd23f";
+              ctx.lineWidth = 12;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.arc(
+                k.x,
+                k.y,
+                96,
+                -1.5708,
+                -1.5708 + TAU * Math.min(1, k.prog),
+              );
+              ctx.stroke();
+            }
           });
           if (orb) {
             var op = 0.5 + 0.5 * Math.sin(now / 120),
