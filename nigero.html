@@ -96,15 +96,15 @@
   <body>
     <canvas id="cv"></canvas>
     <div class="hud" id="btns">
-      <button id="bOther">たたかい</button>
+      <button id="bOther">メニュー</button>
       <button id="bReset">さいしょから</button>
     </div>
     <div class="hud" id="hint"></div>
-    <div class="hud" id="ver">v8</div>
+    <div class="hud" id="ver">v9</div>
     <script>
       (function () {
         "use strict";
-        var V = "8";
+        var V = "9";
         if (location.protocol.indexOf("http") === 0)
           fetch("version.txt?" + Date.now(), { cache: "no-store" })
             .then(function (r) {

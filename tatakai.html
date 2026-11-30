@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>おばけやしきの たたかい</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0d0818;
+        overflow: hidden;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: none;
+        font-family:
+          "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "Yu Gothic UI",
+          sans-serif;
+      }
+      canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        display: block;
+      }
+      .hud {
+        position: absolute;
+        z-index: 5;
+        color: #fff;
+        font-weight: 700;
+      }
+      #btns {
+        right: 1.2vw;
+        top: 0.9vh;
+        display: flex;
+        gap: 0.8vw;
+      }
+      button {
+        font: inherit;
+        font-size: min(1.9vw, 2.6vh);
+        font-weight: 700;
+        color: #fff;
+        background: #3b5ba9;
+        border: 3px solid #9fb8ff;
+        border-radius: 14px;
+        padding: 0.5vh 1.2vw;
+        box-shadow: 0 4px 0 #1b2a55;
+        touch-action: manipulation;
+        white-space: nowrap;
+      }
+      button:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #1b2a55;
+      }
+      button:disabled {
+        opacity: 0.4;
+      }
+      #bEnd {
+        background: #b0562a;
+        border-color: #ffc79f;
+        box-shadow: 0 4px 0 #53240d;
+      }
+      #hint {
+        left: 50%;
+        bottom: 0.7vh;
+        transform: translateX(-50%);
+        font-size: min(2.3vw, 3.2vh);
+        white-space: nowrap;
+        background: rgba(20, 12, 6, 0.86);
+        border: 3px solid #d9a441;
+        border-radius: 18px;
+        padding: 0.3vh 2vw;
+        pointer-events: none;
+      }
+      #ver {
+        right: 8px;
+        bottom: 4px;
+        font-size: 11px;
+        opacity: 0.5;
+        font-weight: 400;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="cv"></canvas>
+    <div class="hud" id="btns">
+      <button id="bOther" style="background:#5b3b8f;border-color:#cbb7ff;box-shadow:0 4px 0 #2a1850" onclick="location.href='./'">メニュー</button>
+      <button id="bEnd" disabled>はじめる</button>
+      <button id="bReset">さいしょから</button>
+    </div>
+    <div class="hud" id="hint"></div>
+    <div class="hud" id="ver">v9</div>
+    <script src="rules.js?v=9"></script>
+    <script src="main.js?v=9"></script>
+    <script>
+      /* 古い版が残っていたら読み直す */
+      (function () {
+        var V = "9";
+        if (location.protocol.indexOf("http") !== 0) return;
+        fetch("version.txt?" + Date.now(), { cache: "no-store" })
+          .then(function (r) {
+            return r.text();
+          })
+          .then(function (t) {
+            t = t.trim();
+            if (t && t !== V && !/[?&]r=/.test(location.search))
+              location.replace(location.pathname + "?r=" + t);
+          })
+          .catch(function () {});
+      })();
+    </script>
+  </body>
+</html>

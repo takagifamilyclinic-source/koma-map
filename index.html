@@ -12,105 +12,183 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    <title>おばけやしきの たたかい</title>
+    <title>コマあそび</title>
     <style>
       html,
       body {
         margin: 0;
         height: 100%;
-        background: #0d0818;
+        background: radial-gradient(circle at 50% 30%, #2b1c52, #0d0818 75%);
         overflow: hidden;
         -webkit-user-select: none;
         user-select: none;
         -webkit-touch-callout: none;
-        touch-action: none;
         font-family:
           "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "Yu Gothic UI",
           sans-serif;
-      }
-      canvas {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        touch-action: none;
-        display: block;
-      }
-      .hud {
-        position: absolute;
-        z-index: 5;
         color: #fff;
-        font-weight: 700;
       }
-      #btns {
-        right: 1.2vw;
-        top: 0.9vh;
+      body {
         display: flex;
-        gap: 0.8vw;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3vh;
       }
-      button {
-        font: inherit;
-        font-size: min(1.9vw, 2.6vh);
+      h1 {
+        margin: 0;
+        font-size: min(7vw, 10vh);
+        font-weight: 900;
+        color: #ffd23f;
+        text-shadow:
+          0 0.6vh 0 #7a4a00,
+          0 0 3vh rgba(255, 210, 63, 0.5);
+        letter-spacing: 0.08em;
+      }
+      p {
+        margin: 0;
+        font-size: min(2.4vw, 3.4vh);
         font-weight: 700;
+        color: #e6dcff;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.4vh 2vw;
+        width: min(88vw, 150vh);
+      }
+      a.card {
+        display: flex;
+        align-items: center;
+        gap: 2vw;
+        padding: 2.2vh 2vw;
+        border-radius: 3vh;
+        border: 0.6vh solid #fff;
+        box-shadow: 0 1vh 0 rgba(0, 0, 0, 0.45);
         color: #fff;
-        background: #3b5ba9;
-        border: 3px solid #9fb8ff;
-        border-radius: 14px;
-        padding: 0.5vh 1.2vw;
-        box-shadow: 0 4px 0 #1b2a55;
-        touch-action: manipulation;
+        text-decoration: none;
+      }
+      a.card:active {
+        transform: translateY(0.7vh);
+        box-shadow: 0 0.3vh 0 rgba(0, 0, 0, 0.45);
+      }
+      a.card svg {
+        width: min(11vw, 16vh);
+        height: min(11vw, 16vh);
+        flex: none;
+      }
+      a.card b {
+        display: block;
+        font-size: min(4vw, 5.6vh);
+        font-weight: 900;
+        text-shadow: 0 0.4vh 0 rgba(0, 0, 0, 0.35);
         white-space: nowrap;
       }
-      button:active {
-        transform: translateY(3px);
-        box-shadow: 0 1px 0 #1b2a55;
-      }
-      button:disabled {
-        opacity: 0.4;
-      }
-      #bEnd {
-        background: #b0562a;
-        border-color: #ffc79f;
-        box-shadow: 0 4px 0 #53240d;
-      }
-      #hint {
-        left: 50%;
-        bottom: 0.7vh;
-        transform: translateX(-50%);
-        font-size: min(2.3vw, 3.2vh);
+      a.card span {
+        display: block;
+        font-size: min(2vw, 2.9vh);
+        font-weight: 700;
         white-space: nowrap;
-        background: rgba(20, 12, 6, 0.86);
-        border: 3px solid #d9a441;
-        border-radius: 18px;
-        padding: 0.3vh 2vw;
-        pointer-events: none;
+      }
+      .c1 {
+        background: linear-gradient(#7a4bd6, #4a2a94);
+      }
+      .c2 {
+        background: linear-gradient(#3d6fe0, #1f3f96);
+      }
+      .c3 {
+        background: linear-gradient(#ff7a59, #c93d5c);
+      }
+      .c4 {
+        background: linear-gradient(#e0a52a, #a8651a);
+      }
+      #sub {
+        font-size: min(1.8vw, 2.6vh);
+        color: #b9aee0;
+      }
+      #sub a {
+        color: #b9aee0;
       }
       #ver {
+        position: absolute;
         right: 8px;
         bottom: 4px;
         font-size: 11px;
         opacity: 0.5;
-        font-weight: 400;
-        pointer-events: none;
       }
     </style>
   </head>
   <body>
-    <canvas id="cv"></canvas>
-    <div class="hud" id="btns">
-      <button id="bOther" style="background:#5b3b8f;border-color:#cbb7ff;box-shadow:0 4px 0 #2a1850" onclick="location.href='nigero.html'">にげろ</button>
-      <button id="bEnd" disabled>はじめる</button>
-      <button id="bReset">さいしょから</button>
+    <h1>コマあそび</h1>
+    <p>あそびを えらべ</p>
+    <div id="grid">
+      <a class="card c1" href="tatakai.html">
+        <svg viewBox="0 0 100 100">
+          <path
+            d="M20 80 L62 38 M54 30 L70 46"
+            stroke="#fff"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <path d="M62 38 L84 14 L86 16 L70 46 Z" fill="#fff" />
+          <circle cx="24" cy="76" r="9" fill="#ffd23f" />
+        </svg>
+        <div><b>たたかい</b><span>3にんで おばけを たおせ</span></div>
+      </a>
+      <a class="card c2" href="nigero.html">
+        <svg viewBox="0 0 100 100">
+          <path
+            d="M22 82 V44 C22 6 78 6 78 44 V82 L64 70 L50 82 L36 70 Z"
+            fill="#fff"
+          />
+          <ellipse cx="38" cy="44" rx="6" ry="9" fill="#1b1230" />
+          <ellipse cx="62" cy="44" rx="6" ry="9" fill="#1b1230" />
+        </svg>
+        <div><b>にげろ</b><span>おばけから にげきれ</span></div>
+      </a>
+      <a class="card c3" href="penki.html">
+        <svg viewBox="0 0 100 100">
+          <path
+            d="M10 62 C10 30 46 44 50 22 C56 50 92 34 90 64 C88 92 14 92 10 62 Z"
+            fill="#fff"
+          />
+          <circle cx="36" cy="64" r="13" fill="#ff4d5e" />
+          <circle cx="66" cy="64" r="13" fill="#2f9bff" />
+        </svg>
+        <div><b>ペンキ</b><span>ひろく ぬった ほうの かち</span></div>
+      </a>
+      <a class="card c4" href="hikari.html">
+        <svg viewBox="0 0 100 100">
+          <path
+            d="M8 70 H50 V16"
+            stroke="#fff"
+            stroke-width="8"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <path
+            d="M32 88 L68 52"
+            stroke="#1b1230"
+            stroke-width="12"
+            stroke-linecap="round"
+          />
+          <path
+            d="M32 88 L68 52"
+            stroke="#ffd23f"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+          <path d="M50 4 L62 18 L50 34 L38 18 Z" fill="#5ff0ff" />
+        </svg>
+        <div><b>ひかり</b><span>かがみで ひかりを まげろ</span></div>
+      </a>
     </div>
-    <div class="hud" id="hint"></div>
-    <div class="hud" id="ver">v8</div>
-    <script src="rules.js?v=8"></script>
-    <script src="main.js?v=8"></script>
+    <div id="sub"><a href="tameshi.html">さいしょの おためし</a></div>
+    <div id="ver">v9</div>
     <script>
       /* 古い版が残っていたら読み直す */
       (function () {
-        var V = "8";
+        var V = "9";
         if (location.protocol.indexOf("http") !== 0) return;
         fetch("version.txt?" + Date.now(), { cache: "no-store" })
           .then(function (r) {

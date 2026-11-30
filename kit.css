@@ -1,0 +1,84 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0d0818;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  font-family:
+    "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "Yu Gothic UI", sans-serif;
+}
+canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+}
+.hud {
+  position: absolute;
+  z-index: 5;
+  color: #fff;
+  font-weight: 700;
+}
+#btns {
+  right: 1.2vw;
+  top: 0.9vh;
+  display: flex;
+  gap: 0.8vw;
+}
+button {
+  font: inherit;
+  font-size: min(1.9vw, 2.6vh);
+  font-weight: 700;
+  color: #fff;
+  background: #3b5ba9;
+  border: 3px solid #9fb8ff;
+  border-radius: 14px;
+  padding: 0.5vh 1.2vw;
+  box-shadow: 0 4px 0 #1b2a55;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1b2a55;
+}
+button:disabled {
+  opacity: 0.4;
+}
+button.sub {
+  background: #5b3b8f;
+  border-color: #cbb7ff;
+  box-shadow: 0 4px 0 #2a1850;
+}
+button.warm {
+  background: #b0562a;
+  border-color: #ffc79f;
+  box-shadow: 0 4px 0 #53240d;
+}
+#hint {
+  left: 50%;
+  bottom: 0.7vh;
+  transform: translateX(-50%);
+  font-size: min(2.3vw, 3.2vh);
+  white-space: nowrap;
+  background: rgba(20, 12, 6, 0.86);
+  border: 3px solid #d9a441;
+  border-radius: 18px;
+  padding: 0.3vh 2vw;
+  pointer-events: none;
+}
+#ver {
+  right: 8px;
+  bottom: 4px;
+  font-size: 11px;
+  opacity: 0.5;
+  font-weight: 400;
+  pointer-events: none;
+}
